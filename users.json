@@ -1,0 +1,17 @@
+{
+  "admin": {
+    "login": "admin",
+    "password": "admin123",
+    "role": "admin"
+  },
+  "kin": {
+    "login": "kin",
+    "password": "kin",
+    "role": "user"
+  },
+  "k": {
+    "login": "k",
+    "password": "k",
+    "role": "user"
+  }
+}
