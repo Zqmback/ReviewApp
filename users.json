@@ -18,5 +18,15 @@
     "login": "",
     "password": "",
     "role": "user"
+  },
+  "kin1": {
+    "login": "kin1",
+    "password": "kin",
+    "role": "user"
+  },
+  "ф": {
+    "login": "ф",
+    "password": "ф",
+    "role": "user"
   }
 }

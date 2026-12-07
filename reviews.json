@@ -1,1 +1,38 @@
-[]
+{
+  "_Сервис": {
+    "login": "",
+    "Category": "Сервис",
+    "Rating": 1,
+    "Review": ""
+  },
+  "kin1_Сервис": {
+    "login": "kin1",
+    "Category": "Сервис",
+    "Rating": 5,
+    "Review": "Cool"
+  },
+  "kin1_Качество товара": {
+    "login": "kin1",
+    "Category": "Качество товара",
+    "Rating": 5,
+    "Review": "Cool"
+  },
+  "kin1_Скорость работы": {
+    "login": "kin1",
+    "Category": "Скорость работы",
+    "Rating": 5,
+    "Review": "Cool"
+  },
+  "kin1_ИТ-поддержка": {
+    "login": "kin1",
+    "Category": "ИТ-поддержка",
+    "Rating": 5,
+    "Review": "Cool"
+  },
+  "ф_Качество товара": {
+    "login": "ф",
+    "Category": "Качество товара",
+    "Rating": 1,
+    "Review": ""
+  }
+}

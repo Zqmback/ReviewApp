@@ -6,14 +6,23 @@ import json
 
 Form = tk.Tk()
 BackColor = "#d4d4d4"
-Login = ""
-Password = ""
 
-def LoginPress():
+def AverageRating():
+    SummRating = 0
+    with open("reviews.json", "r", encoding="utf-8") as f:
+        Data = json.load(f)
+    for key in Data:   
+        SummRating = SummRating + Data[key]["Rating"]
+        #print(Data[key]["Rating"])
+    CountElementsInData = len(Data)
+    AverageRatingFloat = SummRating/CountElementsInData
+    AverageRatingFloat = round(AverageRatingFloat, 1)
+    return AverageRatingFloat
+
+def LoginPress(txtLogin, txtPassword):
     with open("users.json", "r", encoding="utf-8") as f:
         Data = json.load(f)
 
-    global Login, Password
     Login = txtLogin.get()
     Password = txtPassword.get()
 
@@ -33,15 +42,12 @@ def LoginPress():
         print("Вы вошли в аккаунт, user!")
 
         ClearForm()
-        CreateForm2Elements()
+        CreateForm2Elements(Login)
 
-    
-
-def RegisterPress():
+def RegisterPress(txtLogin, txtPassword):
     with open("users.json", "r", encoding="utf-8") as f:
         Data = json.load(f)
 
-    global Login, Password
     Login = txtLogin.get()
     Password = txtPassword.get()
 
@@ -61,7 +67,18 @@ def RegisterPress():
 
     return
 
-def SaveReview():
+def SaveReview(Login, Category, Rating, Review):
+    with open("reviews.json", "r", encoding="utf-8") as f:
+        Data = json.load(f)
+    
+    user = {}
+    user["login"] = Login
+    user["Category"] = Category
+    user["Rating"] = Rating
+    user["Review"] = Review
+    Data[Login + "_" + Category] = user
+    with open("reviews.json", "w", encoding="utf-8") as f:
+        json.dump(Data, f, ensure_ascii=False, indent=2)
     return
 
 def ExitToForm1():
@@ -81,7 +98,6 @@ def ClearForm():
         widget.destroy()
 
 def CreateForm1Elements():
-    global txtLogin, txtPassword
 
     txtPosX = 200
     txtPosY = 200
@@ -98,18 +114,22 @@ def CreateForm1Elements():
     lblPassword = tk.Label(Form, text = "Password", background = BackColor)
     lblPassword.place(x=txtPosX-60, y=txtPosY + 30)
 
-    btnLogin = tk.Button(Form, text="Login", command = LoginPress, width = 7, height = 1)
+    btnLogin = tk.Button(Form, text="Login", command = lambda: LoginPress(
+        txtLogin, txtPassword
+    ), width = 7, height = 1)
     btnLogin.place(x=txtPosX, y=txtPosY + 70)
 
-    btnRegister = tk.Button(Form, text="Register", command = RegisterPress, width = 7, height = 1)
+    btnRegister = tk.Button(Form, text="Register", command = lambda: RegisterPress(
+        txtLogin, txtPassword
+    ), width = 7, height = 1)
     btnRegister.place(x=txtPosX + 100, y=txtPosY + 70)
     return
 
-def CreateForm2Elements():
+def CreateForm2Elements(Login):
     lblUserName = tk.Label(Form, text = "User: " + Login, background = BackColor)
     lblUserName.place(x=20, y=20)
 
-    lblAverageRating = tk.Label(Form, text = "Средний рейтинг: ", background = BackColor)
+    lblAverageRating = tk.Label(Form, text = "Средний рейтинг: " + str(AverageRating()), background = BackColor)
     lblAverageRating.place(x=20, y= 50)
 
     lblCategory = tk.Label(Form, text = "Категория:", background = BackColor)
@@ -133,9 +153,13 @@ def CreateForm2Elements():
     txtReview = tk.Text(Form, width=60, height=10, wrap="word")
     txtReview.place(x=20, y=250)
 
-    btnSaveReview = tk.Button(Form, text="Save Review", command = SaveReview, width = 10, height = 1)
+    btnSaveReview = tk.Button(Form, text="Save Review", command=lambda: SaveReview(
+        Login,
+        comboCategory.get(),
+        rating_var.get(),
+        txtReview.get("1.0", "end").strip()
+    ), width = 10, height = 1)
     btnSaveReview.place(x=20, y=420)
-
     btnExit = tk.Button(Form, text="Exit", command = ExitToForm1, width = 7, height = 1)
     btnExit.place(x=620, y=20)
     
@@ -156,7 +180,7 @@ def CreateUserJson():
 def CreateReviewsJson():
     if Path("reviews.json").exists() == False:
         with open("reviews.json", "w", encoding="utf-8") as ReviewsJson:
-            json.dump([], ReviewsJson, ensure_ascii=False, indent=2)
+            json.dump({}, ReviewsJson, ensure_ascii=False, indent=2)
 
 # if not any(User["login"] == "admin" for User in data):
 #     data.append({"login": "admin", "password": "admin123", "role": "admin"})
@@ -165,6 +189,5 @@ CreateUserJson()
 CreateReviewsJson()
 CreateForm1()
 CreateForm1Elements()
-
 
 Form.mainloop()
