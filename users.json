@@ -7,11 +7,16 @@
   "kin": {
     "login": "kin",
     "password": "kin",
+    "role": "admin"
+  },
+  "q": {
+    "login": "q",
+    "password": "q",
     "role": "user"
   },
-  "k": {
-    "login": "k",
-    "password": "k",
+  "": {
+    "login": "",
+    "password": "",
     "role": "user"
   }
 }
