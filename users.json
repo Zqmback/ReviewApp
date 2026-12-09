@@ -28,5 +28,10 @@
     "login": "ф",
     "password": "ф",
     "role": "user"
+  },
+  "Kin": {
+    "login": "Kin",
+    "password": "123",
+    "role": "user"
   }
 }
