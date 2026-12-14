@@ -2,10 +2,11 @@ import tkinter as tk
 import tkinter.messagebox
 from tkinter import ttk
 from pathlib import Path
+from datetime import datetime
 import json
 
 Form = tk.Tk()
-BackColor = "#d4d4d4"
+BackColor = "#8da6d6"
 
 def AverageRating():
     SummRating = 0
@@ -15,9 +16,11 @@ def AverageRating():
         SummRating = SummRating + Data[key]["Rating"]
         #print(Data[key]["Rating"])
     CountElementsInData = len(Data)
-    AverageRatingFloat = SummRating/CountElementsInData
-    AverageRatingFloat = round(AverageRatingFloat, 1)
-    return AverageRatingFloat
+    if CountElementsInData != 0:
+        AverageRatingFloat = SummRating/CountElementsInData
+        AverageRatingFloat = round(AverageRatingFloat, 1)
+        return AverageRatingFloat
+    else: return 0
 
 def AverageRatingForCategory(Category):
     SummRating = 0
@@ -29,21 +32,24 @@ def AverageRatingForCategory(Category):
             SummRating = SummRating + Data[key]["Rating"]
             CountElements = CountElements + 1
             #print(Data[key]["Rating"])
-    AverageRatingFloat = SummRating/CountElements
-    AverageRatingFloat = round(AverageRatingFloat, 1)
-    AverageRatingStr = str(AverageRatingFloat)
-    return AverageRatingStr
+    if CountElements != 0:
+        AverageRatingFloat = SummRating/CountElements
+        AverageRatingFloat = round(AverageRatingFloat, 1)
+        AverageRatingStr = str(AverageRatingFloat)
+        return AverageRatingStr
+    else: return "0"
 
 def LoginPress(txtLogin, txtPassword):
-    with open("users.json", "r", encoding="utf-8") as f:
+    with open("admins.json", "r", encoding="utf-8") as f:
         Data = json.load(f)
 
     Login = txtLogin.get()
     Password = txtPassword.get()
 
     if not Login in Data:
+        print(Login)
         print("Такого логина не существует")
-        tk.messagebox.showinfo("Предупреждение", "Такого логина не существует")
+        tk.messagebox.showinfo("Предупреждение", "Админа с данным логином не существует")
         return
     
     if Password != Data[Login]["password"]:
@@ -51,16 +57,11 @@ def LoginPress(txtLogin, txtPassword):
         tk.messagebox.showinfo("Предупреждение", "Неправильный пароль")
         return
 
-    if Data[Login]["role"] == "admin":
-        print("Вы вошли в аккаунт, admin!")
+    
+    print("Вы вошли в аккаунт, admin!")
 
-        ClearForm()
-        CreateForm3Elements(Login)
-    else:
-        print("Вы вошли в аккаунт, user!")
-
-        ClearForm()
-        CreateForm2Elements(Login)
+    ClearForm()
+    CreateForm3Elements(Login)
 
 def RegisterPress(txtLogin, txtPassword):
     with open("users.json", "r", encoding="utf-8") as f:
@@ -102,7 +103,7 @@ def ReviewCut(Review):
         
     return NewReview
 
-def SaveReview(Login, Category, Rating, Review):
+def SaveReview(Login, Category, Rating, Review, Date):
     with open("reviews.json", "r", encoding="utf-8") as f:
         Data = json.load(f)
 
@@ -113,14 +114,15 @@ def SaveReview(Login, Category, Rating, Review):
     user["Category"] = Category
     user["Rating"] = Rating
     user["Review"] = Review
-    Data[Login + "_" + Category] = user
+    user["Date"] = Date
+    Data[len(Data)+1] = user
     with open("reviews.json", "w", encoding="utf-8") as f:
         json.dump(Data, f, ensure_ascii=False, indent=2)
     return
 
-def ExitToForm1():
+def ExitToForm0():
     ClearForm()
-    CreateForm1Elements()
+    CreateForm0Elements()
     return
 
 def CreateForm1():
@@ -134,8 +136,25 @@ def ClearForm():
     for widget in Form.winfo_children():
         widget.destroy()
 
-def CreateForm1Elements():
+def OpenForm1():
+    ClearForm()
+    CreateForm1Elements()
+    return
 
+def OpenForm2():
+    ClearForm()
+    CreateForm2Elements()
+    return
+
+def CreateForm0Elements():
+    btnUser = tk.Button(Form, text="Войти как Пользователь", command = lambda: OpenForm2(), width = 20, height = 3)
+    btnUser.place(x = 250, y = 180)
+
+    btnAdmin = tk.Button(Form, text="Войти как Админ", command = lambda: OpenForm1(), width = 20, height = 3)
+    btnAdmin.place(x = 250, y = 250)
+    return
+
+def CreateForm1Elements():
     txtPosX = 200
     txtPosY = 200
     
@@ -154,20 +173,26 @@ def CreateForm1Elements():
     btnLogin = tk.Button(Form, text="Login", command = lambda: LoginPress(
         txtLogin, txtPassword
     ), width = 7, height = 1)
-    btnLogin.place(x=txtPosX, y=txtPosY + 70)
+    btnLogin.place(x=txtPosX - 60, y=txtPosY + 70)
 
-    btnRegister = tk.Button(Form, text="Register", command = lambda: RegisterPress(
-        txtLogin, txtPassword
-    ), width = 7, height = 1)
-    btnRegister.place(x=txtPosX + 100, y=txtPosY + 70)
+    btnExit = tk.Button(Form, text="Exit", command = ExitToForm0, width = 7, height = 1)
+    btnExit.place(x=620, y=20)
     return
 
-def CreateForm2Elements(Login):
-    lblUserName = tk.Label(Form, text = "User: " + Login, background = BackColor)
-    lblUserName.place(x=20, y=20)
-
+def CreateForm2Elements():
     lblAverageRating = tk.Label(Form, text = "Средний рейтинг: " + str(AverageRating()), background = BackColor)
-    lblAverageRating.place(x=20, y= 50)
+    lblAverageRating.place(x=20, y= 45)
+
+    lblName = tk.Label(Form, text = "Логин:", background = BackColor)
+    lblName.place(x= 20, y= 80)
+
+    txtUserName = tk.Entry(Form, width=25)
+    txtUserName.place(x=65, y=80)
+
+    Date = datetime.now().strftime("%Y.%m.%d")
+    Time = datetime.now().strftime("%H:%M")
+    lblDate = tk.Label(Form, text = "Дата: " + Date + " | Время: " + Time, background = BackColor)
+    lblDate.place(x=300, y= 80)
 
     lblCategory = tk.Label(Form, text = "Категория:", background = BackColor)
     lblCategory.place(x=20, y= 100)
@@ -184,29 +209,38 @@ def CreateForm2Elements(Login):
     for value in range(1, 6):
         tk.Radiobutton(Form, bg = BackColor, text=str(value), value=value, variable=rating_var).place(x=-30 + value*50, y=200)
 
-    lblExplanation = tk.Label(Form, text = "Отзыв (Необязателен):", background = BackColor)
+    lblExplanation = tk.Label(Form, text = "Отзыв:", background = BackColor)
     lblExplanation.place(x=20, y= 230)
 
     txtReview = tk.Text(Form, width=60, height=10, wrap="word")
     txtReview.place(x=20, y=250)
 
     btnSaveReview = tk.Button(Form, text="Save Review", command=lambda: SaveReview(
-        Login,
+        txtUserName.get(),
         comboCategory.get(),
         rating_var.get(),
-        txtReview.get("1.0", "end").strip()
+        txtReview.get("1.0", "end").strip(),
+        Date + "  " + Time
     ), width = 10, height = 1)
     btnSaveReview.place(x=20, y=420)
-    btnExit = tk.Button(Form, text="Exit", command = ExitToForm1, width = 7, height = 1)
+    btnExit = tk.Button(Form, text="Exit", command = ExitToForm0, width = 7, height = 1)
     btnExit.place(x=620, y=20)
     
     return
 
 def TableInsertForForm3(Data, key, tree):
+    Rating = Data[key]["Rating"]
+    Tag = ""
+    if Rating in (1, 2):
+        Tag = "critical"
+    if Rating in (3, 4, 5):
+        Tag = "standart"
+
     Review = Data[key]["Review"]
     if Review == "":
         tree.insert("", "end", values=(Data[key]["login"], Data[key]["Category"],
-                                       Data[key]["Rating"], "<<Пользователь не оставил отзыв>>"))
+                                       Data[key]["Rating"], "<<Пользователь не оставил отзыв>>", Data[key]["Date"]),
+                                       tags=(Tag))
         return
 
     Review = ReviewCut(Review)
@@ -214,24 +248,31 @@ def TableInsertForForm3(Data, key, tree):
 
     if len(Lines) == 1:
         tree.insert("", "end", values=(Data[key]["login"], Data[key]["Category"],
-                                       Data[key]["Rating"], Review))
+                                       Data[key]["Rating"], Review, Data[key]["Date"]),
+                                       tags=(Tag))
         return
             
     tree.insert("", "end", values=(Data[key]["login"], Data[key]["Category"],
-                                    Data[key]["Rating"], Lines[0]))
+                                    Data[key]["Rating"], Lines[0], Data[key]["Date"]),
+                                    tags=(Tag))
     for Line in Lines[1:]: 
-        tree.insert("", "end", values=("", "", "", Line))
+        tree.insert("", "end", values=("", "", "", Line),
+                               tags=(Tag))
 
 def CreateTableForForm3(tree):
+    tree.tag_configure("critical", background="#ff0000", foreground="#FFFFFF")
+    tree.tag_configure("standart", background="#ffffff", foreground="#000000")
     tree.heading("login", text="Логин")
     tree.heading("category", text="Категория")
     tree.heading("rating", text="Оценка")
     tree.heading("review", text="Отзыв")
+    tree.heading("date", text="Дата")
     
     tree.column("login", width=100)
     tree.column("category", width=130)
     tree.column("rating", width=60, anchor="center")
-    tree.column("review", width=370)
+    tree.column("review", width=275)
+    tree.column("date", width=95)
 
     tree.place(x=20, y=230, width=660, height=250)
 
@@ -251,10 +292,10 @@ def UpdateTableForForm3(tree, Rating, Category):
         Review = Data[key]
         RatingValue = Review["Rating"]
 
-        if Rating == "Отрицательные (1-3)":
-            RatingMatch = RatingValue in (1, 2, 3)
-        elif Rating == "Положительные (4-5)":
-            RatingMatch = RatingValue in (4, 5)
+        if Rating == "Отрицательные (1-2)":
+            RatingMatch = RatingValue in (1, 2)
+        elif Rating == "Положительные (3-5)":
+            RatingMatch = RatingValue in (3, 4, 5)
         elif Rating == "Все":
             RatingMatch = True
         else: 
@@ -291,27 +332,27 @@ def CreateForm3Elements(Login):
     lblRatingFilter = tk.Label(Form, text="Фильтр по оценке:", background=BackColor)
     lblRatingFilter.place(x=20, y=175)
 
-    RatingValues = ["Все", "1", "2", "3", "4", "5", "Отрицательные (1-3)", "Положительные (4-5)"]
+    RatingValues = ["Все", "1", "2", "3", "4", "5", "Отрицательные (1-2)", "Положительные (3-5)"]
     comboRatingFilter = ttk.Combobox(Form, values=RatingValues, state="readonly", width=22)
     comboRatingFilter.place(x=20, y=195)
     comboRatingFilter.set("Все")
-
+    comboRatingFilter.bind("<<ComboboxSelected>>", lambda event: UpdateTableForForm3(
+                                                    tree, comboRatingFilter.get(), comboCategoryFilter.get()))
+    
     lblCategoryFilter = tk.Label(Form, text="Категория:", background=BackColor)
     lblCategoryFilter.place(x=250, y=175)
-
+    
     Categories = ["Все", "Сервис", "Качество товара", "Скорость работы", "ИТ-поддержка"]
     comboCategoryFilter = ttk.Combobox(Form, values=Categories, state="readonly", width=20)
+    comboCategoryFilter.bind("<<ComboboxSelected>>", lambda event: UpdateTableForForm3(
+                                                tree, comboRatingFilter.get(), comboCategoryFilter.get()))
     comboCategoryFilter.place(x=250, y=195)
     comboCategoryFilter.set("Все")
 
-    btnApply = tk.Button(Form, text="Применить", width=12, height=1, command=lambda: UpdateTableForForm3(
-                                                tree, comboRatingFilter.get(), comboCategoryFilter.get()))
-    btnApply.place(x=540, y=195)
-
-    btnExit = tk.Button(Form, text="Exit", command=ExitToForm1, width=7, height=1)
+    btnExit = tk.Button(Form, text="Exit", command=ExitToForm0, width=7, height=1)
     btnExit.place(x=620, y=20)
 
-    columns = ("login", "category", "rating", "review")
+    columns = ("login", "category", "rating", "review", "date")
     tree = ttk.Treeview(Form, columns=columns, show="headings")
     
     CreateTableForForm3(tree)
@@ -319,14 +360,13 @@ def CreateForm3Elements(Login):
     return
 
 def CreateUserJson():
-    if Path("users.json").exists() == False:
-        with open("users.json", "w", encoding="utf-8") as UsersJson:
+    if Path("admins.json").exists() == False:
+        with open("admins.json", "w", encoding="utf-8") as UsersJson:
             admin = {}
-            admin["login"] = "admin"
-            admin["password"] = "admin123"
-            admin["role"] = "admin"
+            admin["login"] = "Kin"
+            admin["password"] = "admin"
             data = {}
-            data["admin"] = admin
+            data["Kin"] = admin
 
             json.dump(data, UsersJson, ensure_ascii=False, indent=2)
 def CreateReviewsJson():
@@ -340,6 +380,6 @@ def CreateReviewsJson():
 CreateUserJson()
 CreateReviewsJson()
 CreateForm1()
-CreateForm1Elements()
+CreateForm0Elements()
 
 Form.mainloop()

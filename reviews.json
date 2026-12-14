@@ -1,68 +1,79 @@
 {
-  "_Сервис": {
+  "1": {
+    "login": "q",
+    "Category": "Сервис",
+    "Rating": 5,
+    "Review": "q",
+    "Date": "2026.12.15  00:36"
+  },
+  "2": {
+    "login": "fffff",
+    "Category": "Сервис",
+    "Rating": 5,
+    "Review": "ffffff",
+    "Date": "2026.12.15  00:37"
+  },
+  "3": {
+    "login": "fffff",
+    "Category": "Сервис",
+    "Rating": 5,
+    "Review": "ffffff",
+    "Date": "2026.12.15  00:37"
+  },
+  "4": {
+    "login": "fffff",
+    "Category": "Сервис",
+    "Rating": 5,
+    "Review": "ffffff",
+    "Date": "2026.12.15  00:37"
+  },
+  "5": {
+    "login": "fffff",
+    "Category": "Сервис",
+    "Rating": 5,
+    "Review": "ffffff",
+    "Date": "2026.12.15  00:37"
+  },
+  "6": {
     "login": "",
     "Category": "Сервис",
-    "Rating": 5,
-    "Review": "мда. все понравилось в целом. код написан хорошо, цена не сильно громная"
-  },
-  "kin1_Сервис": {
-    "login": "kin1",
-    "Category": "Сервис",
-    "Rating": 5,
-    "Review": "Cool"
-  },
-  "kin1_Качество товара": {
-    "login": "kin1",
-    "Category": "Качество товара",
-    "Rating": 5,
-    "Review": "Cool"
-  },
-  "kin1_Скорость работы": {
-    "login": "kin1",
-    "Category": "Скорость работы",
-    "Rating": 5,
-    "Review": "Cool"
-  },
-  "kin1_ИТ-поддержка": {
-    "login": "kin1",
-    "Category": "ИТ-поддержка",
-    "Rating": 5,
-    "Review": "Cool"
-  },
-  "ф_Качество товара": {
-    "login": "ф",
-    "Category": "Качество товара",
     "Rating": 1,
-    "Review": ""
+    "Review": "fffffff",
+    "Date": "2026.12.15  00:38"
   },
-  "q_Скорость работы": {
-    "login": "q",
-    "Category": "Скорость работы",
-    "Rating": 5,
-    "Review": "ffffffffffffffffffff\nfffffffff\nffff"
-  },
-  "q_Сервис": {
-    "login": "q",
-    "Category": "Сервис",
-    "Rating": 5,
-    "Review": "ffffffffffffffffffff\nfffffffff\nffff"
-  },
-  "q_ИТ-поддержка": {
-    "login": "q",
-    "Category": "ИТ-поддержка",
-    "Rating": 5,
-    "Review": ""
-  },
-  "_ИТ-поддержка": {
+  "7": {
     "login": "",
-    "Category": "ИТ-поддержка",
-    "Rating": 5,
-    "Review": ""
+    "Category": "Сервис",
+    "Rating": 1,
+    "Review": "fffffff",
+    "Date": "2026.12.15  00:38"
   },
-  "Kin_Сервис": {
-    "login": "Kin",
+  "8": {
+    "login": "",
+    "Category": "Сервис",
+    "Rating": 2,
+    "Review": "fffffff",
+    "Date": "2026.12.15  00:38"
+  },
+  "9": {
+    "login": "",
+    "Category": "Сервис",
+    "Rating": 2,
+    "Review": "fffffff",
+    "Date": "2026.12.15  00:38"
+  },
+  "10": {
+    "login": "",
+    "Category": "Сервис",
+    "Rating": 2,
+    "Review": "fffffff",
+    "Date": "2026.12.15  00:38"
+  },
+  "11": {
+    "login": "",
     "Category": "Сервис",
     "Rating": 5,
-    "Review": "Добрый день. Спасибо за быстрое обслуживание. Ответили сразу после моего звонка, приехали уже через несколько часов и починили все меньше чем за час. Остался доволен. Буду пользоваться вашими услугами и впредь и посоветую всем знакомым.\n\nСпасибо за работу!"
+    "Review": "ffffffffffffffffffffffffffffffffffffffffff\nfffffffffff ffffffffffff fffffffffffffffffffff fffffffffff fffffffffffffffffff ffffffffff",
+    "Date": "2026.12.15  00:41"
   }
 }
