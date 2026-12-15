@@ -104,6 +104,12 @@ def ReviewCut(Review):
     return NewReview
 
 def SaveReview(Login, Category, Rating, Review, Date):
+    if len(Login)<3:
+        tk.messagebox.showinfo("Предупреждение", "Имя не может быть короче 3-х символов")
+        return 
+    if len(Review)==0:
+            tk.messagebox.showinfo("Предупреждение", "Отзыв не может быть пустым")
+            return 
     with open("reviews.json", "r", encoding="utf-8") as f:
         Data = json.load(f)
 
@@ -118,6 +124,8 @@ def SaveReview(Login, Category, Rating, Review, Date):
     Data[len(Data)+1] = user
     with open("reviews.json", "w", encoding="utf-8") as f:
         json.dump(Data, f, ensure_ascii=False, indent=2)
+        ExitToForm0()
+        tk.messagebox.showinfo("Успех!", "Отзыв успешно оставлен")
     return
 
 def ExitToForm0():
@@ -164,7 +172,7 @@ def CreateForm1Elements():
     lblLogin = tk.Label(Form, text = "Login", background = BackColor)
     lblLogin.place(x=txtPosX-60, y=txtPosY)
 
-    txtPassword = tk.Entry(Form, width=30)
+    txtPassword = tk.Entry(Form, width=30, show="*")
     txtPassword.place(x=txtPosX, y=txtPosY + 30)
 
     lblPassword = tk.Label(Form, text = "Password", background = BackColor)
@@ -363,7 +371,6 @@ def CreateUserJson():
     if Path("admins.json").exists() == False:
         with open("admins.json", "w", encoding="utf-8") as UsersJson:
             admin = {}
-            admin["login"] = "Kin"
             admin["password"] = "admin"
             data = {}
             data["Kin"] = admin
